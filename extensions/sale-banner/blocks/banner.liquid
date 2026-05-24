@@ -1,0 +1,169 @@
+<style>
+  #sale-banner {
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 36vw);
+    {% comment %} margin-right: calc(50% - 50vw); {% endcomment %}
+  }
+  body {
+    overflow-x: hidden;
+  }
+</style>
+
+<div id="sale-banner"
+  style="
+    background: {{ block.settings.bg_color }};
+    color: {{ block.settings.text_color }};
+    padding: 12px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    box-sizing: border-box;
+  "
+>
+  {{ block.settings.banner_text }}
+  <span id="timer"></span>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const endDate = new Date(
+    "{{ block.settings.end_year }}-{{ block.settings.end_month }}-{{ block.settings.end_day }}"
+  ).getTime();
+
+  function updateTimer() {
+
+    const now = new Date().getTime();
+    const distance = endDate - now;
+
+    if (distance < 0) {
+      document.getElementById("timer").innerHTML = " EXPIRED";
+      return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+
+    const hours = Math.floor(
+      (distance % (1000 * 60 * 60 * 24)) /
+      (1000 * 60 * 60)
+    );
+
+    const mins = Math.floor(
+      (distance % (1000 * 60 * 60)) /
+      (1000 * 60)
+    );
+
+    const secs = Math.floor(
+      (distance % (1000 * 60)) / 1000
+    );
+
+    document.getElementById("timer").innerHTML =
+      ` ${days}d ${hours}h ${mins}m ${secs}s`;
+  }
+
+  updateTimer();
+  setInterval(updateTimer, 1000);
+
+});
+</script>
+
+{% schema %}
+{
+  "name": "Sale Timer Banner",
+  "target": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "banner_text",
+      "label": "Banner Text",
+      "default": "🔥 Sale Ends In:"
+    },
+    {
+      "type": "select",
+      "id": "end_month",
+      "label": "End Month",
+      "default": "12",
+      "options": [
+        { "value": "01", "label": "January" },
+        { "value": "02", "label": "February" },
+        { "value": "03", "label": "March" },
+        { "value": "04", "label": "April" },
+        { "value": "05", "label": "May" },
+        { "value": "06", "label": "June" },
+        { "value": "07", "label": "July" },
+        { "value": "08", "label": "August" },
+        { "value": "09", "label": "September" },
+        { "value": "10", "label": "October" },
+        { "value": "11", "label": "November" },
+        { "value": "12", "label": "December" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "end_day",
+      "label": "End Day",
+      "default": "31",
+      "options": [
+        { "value": "01", "label": "1" },
+        { "value": "02", "label": "2" },
+        { "value": "03", "label": "3" },
+        { "value": "04", "label": "4" },
+        { "value": "05", "label": "5" },
+        { "value": "06", "label": "6" },
+        { "value": "07", "label": "7" },
+        { "value": "08", "label": "8" },
+        { "value": "09", "label": "9" },
+        { "value": "10", "label": "10" },
+        { "value": "11", "label": "11" },
+        { "value": "12", "label": "12" },
+        { "value": "13", "label": "13" },
+        { "value": "14", "label": "14" },
+        { "value": "15", "label": "15" },
+        { "value": "16", "label": "16" },
+        { "value": "17", "label": "17" },
+        { "value": "18", "label": "18" },
+        { "value": "19", "label": "19" },
+        { "value": "20", "label": "20" },
+        { "value": "21", "label": "21" },
+        { "value": "22", "label": "22" },
+        { "value": "23", "label": "23" },
+        { "value": "24", "label": "24" },
+        { "value": "25", "label": "25" },
+        { "value": "26", "label": "26" },
+        { "value": "27", "label": "27" },
+        { "value": "28", "label": "28" },
+        { "value": "29", "label": "29" },
+        { "value": "30", "label": "30" },
+        { "value": "31", "label": "31" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "end_year",
+      "label": "End Year",
+      "default": "2026",
+      "options": [
+        { "value": "2025", "label": "2025" },
+        { "value": "2026", "label": "2026" },
+        { "value": "2027", "label": "2027" },
+        { "value": "2028", "label": "2028" },
+        { "value": "2029", "label": "2029" },
+        { "value": "2030", "label": "2030" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#ffffff"
+    }
+  ]
+}
+{% endschema %}
